@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>게시판 CRUD</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Supabase 게시판</h1>
+      <p class="sub-text">회원가입, 로그인 후 게시글을 작성할 수 있습니다</p>
+
+      <section class="box">
+        <h2>회원가입</h2>
+        <input type="email" id="signupEmail" placeholder="이메일 입력" />
+        <input
+          type="password"
+          id="signupPassword"
+          placeholder="비밀번호 입력"
+        />
+        <button onclick="signup()">회원가입</button>
+      </section>
+
+      <section class="box">
+        <h2>로그인</h2>
+        <input type="email" id="loginEmail" placeholder="이메일 입력" />
+        <input type="password" id="loginPassword" placeholder="비밀번호 입력" />
+        <button onclick="login()">로그인</button>
+        <button class="gray-btn" onclick="logout()">로그아웃</button>
+      </section>
+
+      <p id="userInfo" class="user-info">로그인 상태 확인 중!</p>
+
+      <section class="box">
+        <h2>게시글 작성</h2>
+        <input type="text" id="title" placeholder="제목" />
+        <textarea id="content" placeholder="내용"></textarea>
+        <button onclick="addPost()">게시글 작성</button>
+      </section>
+
+      <section class="box">
+        <h2>게시글 목록</h2>
+        <div id="postList"></div>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
